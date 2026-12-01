@@ -8,17 +8,17 @@
       content="Explore the work experience and professional background of Garin Bryson."
     />
     <title>Garin Bryson | Experience</title>
-    <link rel="stylesheet" href="styles.css" type="text/css" />
+    <link rel="stylesheet" href="styles.css" />
   </head>
 
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Site Header -->
+    <!-- My name and initials go at the top of each page. -->
     <header class="site-header">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">GB</span>
-        <div class="brand-text">
+        <div>
           <h1 class="brand-name">Garin Bryson</h1>
           <p class="brand-subtitle">
             Media Arts and Sciences Student
@@ -36,11 +36,7 @@
           <a class="nav-link" href="index.html">Home</a>
         </li>
         <li>
-          <a
-            class="nav-link current-page"
-            href="experience.html"
-            aria-current="page"
-          >
+          <a class="nav-link" href="experience.html" aria-current="page">
             Experience
           </a>
         </li>
@@ -103,9 +99,9 @@
                 </p>
               </div>
               <p class="experience-date">
-                <time datetime="2026-05-18">May 18, 2026</time>
+                <time datetime="2026-05">May 2026</time>
                 <span aria-hidden="true">&ndash;</span>
-                <time datetime="2026-08-15">August 15, 2026</time>
+                <time datetime="2026-08">August 2026</time>
               </p>
             </div>
             <p>
@@ -146,14 +142,14 @@
                 aria-label="Employment dates"
               >
                 <p>
-                  <time datetime="2025-05-20">May 20, 2025</time>
+                  <time datetime="2025-05">May 2025</time>
                   <span aria-hidden="true">&ndash;</span>
-                  <time datetime="2025-08-16">August 16, 2025</time>
+                  <time datetime="2025-08">August 2025</time>
                 </p>
                 <p>
-                  <time datetime="2026-05-23">May 23, 2026</time>
+                  <time datetime="2026-05">May 2026</time>
                   <span aria-hidden="true">&ndash;</span>
-                  <time datetime="2026-08-14">August 14, 2026</time>
+                  <time datetime="2026-08">August 2026</time>
                 </p>
               </div>
             </div>
@@ -179,14 +175,72 @@
                 detail, reliability, and job-site responsibility.
               </li>
             </ul>
+
+            <!-- The first photo pair is here so visitors can see it without the slideshow. -->
+            <section class="remodel-example" aria-labelledby="remodel-title">
+              <h4 id="remodel-title">House Remodel</h4>
+              <p>
+                I helped remodel this house as an assistant carpenter. Select
+                either photo to take a closer look.
+              </p>
+
+              <div class="remodel-controls" hidden>
+                <button type="button" id="remodel-toggle">
+                  Play slideshow
+                </button>
+                <button type="button" id="remodel-prev">Previous</button>
+                <button type="button" id="remodel-next">Next</button>
+                <span
+                  id="remodel-position"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  1 of 6
+                </span>
+              </div>
+
+              <div class="remodel-comparison">
+                <figure>
+                  <a
+                    class="card-link"
+                    href="images/Upstairs1stroomUnfinished.jpg"
+                  >
+                    <img
+                      class="work-media"
+                      src="images/Upstairs1stroomUnfinished.jpg"
+                      alt="Upstairs room during the remodel, with worn floorboards and a floor vent"
+                      width="800"
+                      height="1000"
+                      loading="lazy"
+                    />
+                  </a>
+                  <figcaption>During the remodel</figcaption>
+                </figure>
+
+                <figure>
+                  <a class="card-link" href="images/Upstairs1stroomFinal.jpg">
+                    <img
+                      class="work-media"
+                      src="images/Upstairs1stroomFinal.jpg"
+                      alt="The same upstairs room with finished wood flooring and white trim"
+                      width="800"
+                      height="1000"
+                      loading="lazy"
+                    />
+                  </a>
+                  <figcaption>After the remodel</figcaption>
+                </figure>
+              </div>
+            </section>
           </article>
         </div>
       </section>
     </main>
 
     <!-- Site Footer -->
-    <footer class="site-footer">
+    <footer>
       <p>&copy; 2026 Garin Bryson</p>
     </footer>
+    <script src="remodel-gallery.js"></script>
   </body>
 </html>

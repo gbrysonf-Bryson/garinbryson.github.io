@@ -14,10 +14,11 @@
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
+    <!-- My name and initials go at the top of each page. -->
     <header class="site-header">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">GB</span>
-        <div class="brand-text">
+        <div>
           <h1 class="brand-name">Garin Bryson</h1>
           <p class="brand-subtitle">
             Media Arts and Sciences Student
@@ -28,6 +29,7 @@
       </div>
     </header>
 
+    <!-- I use the same menu on all five pages. -->
     <nav class="site-nav" aria-label="Main navigation">
       <ul class="nav-list">
         <li>
@@ -47,22 +49,24 @@
           </a>
         </li>
         <li>
-          <a
-            class="nav-link current-page"
-            href="contact.html"
-            aria-current="page"
-          >
+          <a class="nav-link" href="contact.html" aria-current="page">
             Contact
           </a>
         </li>
       </ul>
     </nav>
 
+    <!-- This is where the page content starts. -->
     <main id="main-content">
       <section class="contact-invitation" aria-labelledby="reach-me-title">
         <div class="contact-copy">
           <h2 id="reach-me-title">Ways to reach me</h2>
-          <p>Email me at <strong>brysonbear2005@gmail.com</strong>.</p>
+          <p>
+            Email me at
+            <a class="card-link" href="mailto:brysonbear2005@gmail.com"
+              >brysonbear2005@gmail.com</a
+            >.
+          </p>
           <p>
             <a class="card-link" href="https://github.com/gbrysonf-Bryson">
               View my GitHub profile
@@ -74,8 +78,8 @@
         <div class="section-heading">
           <h2 id="message-title">Contact Form</h2>
           <p class="section-introduction" id="form-note">
-            This form checks your entries in the browser. To send a message, use
-            the email address above.
+            Fill out the form to prepare an email. You can review the draft and
+            send it through Gmail or your email app.
           </p>
         </div>
 
@@ -114,18 +118,18 @@
 
           <fieldset>
             <legend>What are you reaching out about? (optional)</legend>
-            <label
-              ><input type="checkbox" name="interest" value="internship" />
-              Internship</label
-            >
-            <label
-              ><input type="checkbox" name="interest" value="freelance" />
-              Freelance</label
-            >
-            <label
-              ><input type="checkbox" name="interest" value="networking" />
-              Networking</label
-            >
+            <label>
+              <input type="checkbox" name="interest" value="internship" />
+              Internship
+            </label>
+            <label>
+              <input type="checkbox" name="interest" value="freelance" />
+              Freelance
+            </label>
+            <label>
+              <input type="checkbox" name="interest" value="networking" />
+              Networking
+            </label>
           </fieldset>
 
           <label for="message">Message (required)</label>
@@ -137,29 +141,113 @@
             type="submit"
             disabled
           >
-            Check message
+            Prepare email draft
           </button>
           <p id="contact-status" role="status"></p>
-          <noscript><p>Enable JavaScript to check your entries.</p></noscript>
+
+          <div class="contact-draft" id="contact-draft" hidden>
+            <label for="draft-message">Your email draft</label>
+            <textarea id="draft-message" rows="7" readonly></textarea>
+            <p class="contact-draft-actions">
+              <a
+                class="card-link"
+                id="draft-gmail"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open in Gmail (new tab)
+              </a>
+              <a class="card-link" id="draft-mail" href="#"
+                >Open in email app</a
+              >
+            </p>
+          </div>
+
+          <noscript>
+            <p>Use the email address above to send me a message.</p>
+          </noscript>
         </form>
       </section>
     </main>
 
-    <footer class="site-footer">
+    <!-- My copyright notice goes at the bottom. -->
+    <footer>
       <p>&copy; 2026 Garin Bryson</p>
     </footer>
 
     <script>
-      const contactForm = document.getElementById("contact-form");
-      const checkButton = document.getElementById("check-message");
-      const contactStatus = document.getElementById("contact-status");
+      const form = document.getElementById("contact-form");
+      const button = document.getElementById("check-message");
+      const statusMessage = document.getElementById("contact-status");
+      const draft = document.getElementById("contact-draft");
+      const preview = document.getElementById("draft-message");
+      const gmailLink = document.getElementById("draft-gmail");
+      const mailLink = document.getElementById("draft-mail");
+      const emailLink = document.querySelector(
+        ".contact-copy a[href^='mailto:']",
+      );
+      const recipient = new URL(emailLink.href).pathname;
 
-      contactForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        contactStatus.textContent = "Your entries passed the form check.";
+      // Clear the old draft when someone edits the form.
+      form.addEventListener("input", () => {
+        draft.hidden = true;
+        statusMessage.textContent = "";
       });
 
-      checkButton.disabled = false;
+      // Put the form answers into a draft the visitor can review.
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const fields = new FormData(form);
+        const name = fields.get("full-name").trim();
+        const email = fields.get("email").trim();
+        const organization = fields.get("organization").trim();
+        const message = fields.get("message").trim();
+
+        if (!name || !message) {
+          statusMessage.textContent =
+            "Enter your name and a message to prepare a draft.";
+          form.elements.namedItem(!name ? "full-name" : "message").focus();
+          return;
+        }
+
+        const interests = fields
+          .getAll("interest")
+          .map(
+            (interest) => interest.charAt(0).toUpperCase() + interest.slice(1),
+          );
+        const details = ["Name: " + name, "Email: " + email];
+
+        if (organization) {
+          details.push("Organization: " + organization);
+        }
+        if (interests.length > 0) {
+          details.push("Reaching out about: " + interests.join(", "));
+        }
+
+        const subject = "Portfolio inquiry";
+        const body = `${details.join("\n")}\n\n${message}`;
+        const gmailParams = new URLSearchParams({
+          view: "cm",
+          fs: "1",
+          to: recipient,
+          su: subject,
+          body,
+        });
+
+        // Make a compose link for Gmail and one for the visitor's email app.
+        gmailLink.href = `https://mail.google.com/mail/?${gmailParams}`;
+        const mailSubject = encodeURIComponent(subject);
+        const mailBody = encodeURIComponent(body.replace(/\r?\n/g, "\r\n"));
+        mailLink.href = `mailto:${recipient}?subject=${mailSubject}&body=${mailBody}`;
+        preview.value = body;
+        draft.hidden = false;
+        statusMessage.textContent =
+          "Review your draft, then choose how to send it.";
+      });
+
+      button.disabled = false;
     </script>
   </body>
 </html>

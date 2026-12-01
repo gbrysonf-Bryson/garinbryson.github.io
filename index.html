@@ -8,17 +8,17 @@
       content="The interactive resume of Garin Bryson, a Media Arts and Sciences student."
     />
     <title>Garin Bryson | Interactive Resume</title>
-    <link rel="stylesheet" href="styles.css" type="text/css" />
+    <link rel="stylesheet" href="styles.css" />
   </head>
 
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Site Header -->
+    <!-- My name and initials go at the top of each page. -->
     <header class="site-header">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">GB</span>
-        <div class="brand-text">
+        <div>
           <h1 class="brand-name">Garin Bryson</h1>
           <p class="brand-subtitle">
             Media Arts and Sciences Student
@@ -33,13 +33,7 @@
     <nav class="site-nav" aria-label="Main navigation">
       <ul class="nav-list">
         <li>
-          <a
-            class="nav-link current-page"
-            href="index.html"
-            aria-current="page"
-          >
-            Home
-          </a>
+          <a class="nav-link" href="index.html" aria-current="page"> Home </a>
         </li>
         <li>
           <a class="nav-link" href="experience.html">Experience</a>
@@ -78,10 +72,8 @@
         </div>
       </section>
 
-      <section
-        class="background-preview about-section"
-        aria-labelledby="about-title"
-      >
+      <!-- A little about what I study and what I enjoy outside of class. -->
+      <section class="about-section about-layout" aria-labelledby="about-title">
         <div class="section-heading">
           <h2 id="about-title">About Me</h2>
 
@@ -99,9 +91,17 @@
             traveling somewhere new.
           </p>
         </div>
+        <img
+          class="work-media about-photo"
+          src="images/PhotoOfMe2.jpg"
+          alt="Portrait of Garin Bryson"
+          width="800"
+          height="1000"
+          loading="lazy"
+        />
       </section>
 
-      <!-- Homepage Background Preview -->
+      <!-- These cards take visitors to my experience, classes, and projects. -->
       <section class="background-preview" aria-labelledby="background-title">
         <div class="section-heading">
           <p class="section-label">My Background</p>
@@ -148,7 +148,7 @@
         </div>
       </section>
 
-      <!-- Homepage Contact Invitation -->
+      <!-- A quick way to get in touch with me. -->
       <section
         class="contact-invitation"
         aria-labelledby="contact-invitation-title"
@@ -168,7 +168,7 @@
     </main>
 
     <!-- Site Footer -->
-    <footer class="site-footer">
+    <footer>
       <p>&copy; 2026 Garin Bryson</p>
     </footer>
   </body>

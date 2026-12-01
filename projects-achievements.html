@@ -14,10 +14,11 @@
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
+    <!-- My name and initials go at the top of each page. -->
     <header class="site-header">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">GB</span>
-        <div class="brand-text">
+        <div>
           <h1 class="brand-name">Garin Bryson</h1>
           <p class="brand-subtitle">
             Media Arts and Sciences Student
@@ -28,6 +29,7 @@
       </div>
     </header>
 
+    <!-- I use the same menu on all five pages. -->
     <nav class="site-nav" aria-label="Main navigation">
       <ul class="nav-list">
         <li>
@@ -43,7 +45,7 @@
         </li>
         <li>
           <a
-            class="nav-link current-page"
+            class="nav-link"
             href="projects-achievements.html"
             aria-current="page"
           >
@@ -56,6 +58,7 @@
       </ul>
     </nav>
 
+    <!-- This is where the page content starts. -->
     <main id="main-content">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-content">
@@ -68,6 +71,7 @@
         </div>
       </section>
 
+      <!-- A few projects and what I contributed to each one. -->
       <section class="background-preview" aria-labelledby="projects-title">
         <div class="section-heading">
           <h2 id="projects-title">Selected Projects</h2>
@@ -81,6 +85,29 @@
               Development I. The goal is to defend a domed city against waves of
               asteroids.
             </p>
+            <figure class="work-sample">
+              <video
+                class="work-media"
+                width="1280"
+                height="720"
+                controls
+                playsinline
+                preload="metadata"
+                aria-label="Doomfall: Invader Rains gameplay demo"
+              >
+                <source
+                  src="media/doomfall-invader-rains.mp4"
+                  type="video/mp4"
+                />
+                <a href="media/doomfall-invader-rains.mp4"
+                  >Open the gameplay video</a
+                >
+              </video>
+              <figcaption>
+                A 48-second gameplay demo showing asteroid waves, the shield and
+                score display, and the final boss.
+              </figcaption>
+            </figure>
             <details>
               <summary class="card-link">See what I built for Doomfall</summary>
               <ul>
@@ -114,8 +141,11 @@
                 </li>
               </ul>
             </details>
-            <a class="card-link" href="#endstar-credential">
-              See my Endstar credential
+            <a
+              class="card-link"
+              href="https://credid.asu.edu/public/awards/5fe290ce-080a-4ae0-8b39-4eabf6f6d1fc"
+            >
+              View my ASU Endstar credential
             </a>
           </article>
 
@@ -152,14 +182,17 @@
         </div>
       </section>
 
+      <!-- My honors and the Endstar credential I earned. -->
       <section class="education-section" aria-labelledby="achievements-title">
         <div class="section-heading">
           <h2 id="achievements-title">Achievements</h2>
         </div>
         <div class="education-grid">
           <article class="education-card">
-            <h3>Graduated with Honors</h3>
-            <p>I graduated with honors from ASU Prep Digital in 2023.</p>
+            <h3>
+              ASU Prep Digital &mdash; High School Diploma, Summa Cum Laude
+            </h3>
+            <p>Class of 2023</p>
             <a class="card-link" href="education-skills.html">
               View my education and skills
             </a>
@@ -177,7 +210,8 @@
       </section>
     </main>
 
-    <footer class="site-footer">
+    <!-- My copyright notice goes at the bottom. -->
+    <footer>
       <p>&copy; 2026 Garin Bryson</p>
     </footer>
   </body>

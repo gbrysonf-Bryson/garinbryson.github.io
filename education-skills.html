@@ -8,17 +8,17 @@
       content="Explore the education, coursework, and professional skills of Garin Bryson."
     />
     <title>Garin Bryson | Education &amp; Skills</title>
-    <link rel="stylesheet" href="styles.css" type="text/css" />
+    <link rel="stylesheet" href="styles.css" />
   </head>
 
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Site Header -->
+    <!-- My name and initials go at the top of each page. -->
     <header class="site-header">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">GB</span>
-        <div class="brand-text">
+        <div>
           <h1 class="brand-name">Garin Bryson</h1>
           <p class="brand-subtitle">
             Media Arts and Sciences Student
@@ -29,7 +29,7 @@
       </div>
     </header>
 
-    <!-- Main Navigation -->
+    <!-- I use the same menu on all five pages. -->
     <nav class="site-nav" aria-label="Main navigation">
       <ul class="nav-list">
         <li>
@@ -39,11 +39,7 @@
           <a class="nav-link" href="experience.html">Experience</a>
         </li>
         <li>
-          <a
-            class="nav-link current-page"
-            href="education-skills.html"
-            aria-current="page"
-          >
+          <a class="nav-link" href="education-skills.html" aria-current="page">
             Education &amp; Skills
           </a>
         </li>
@@ -58,7 +54,7 @@
       </ul>
     </nav>
 
-    <!-- Main Content -->
+    <!-- This is where the page content starts. -->
     <main id="main-content">
       <!-- Education and Skills Hero -->
       <section class="hero" aria-labelledby="education-title">
@@ -113,10 +109,10 @@
               </div>
             </dl>
             <p class="education-focus">
-              <strong>Academic Focus:</strong> Game development, programming for
-              media arts, interactive prototyping, environmental design, digital
-              media, visual storytelling, web design and development, HTML and
-              CSS, and coding fundamentals.
+              <span class="text-label">Academic Focus:</span> Game development,
+              programming for media arts, interactive prototyping, environmental
+              design, digital media, visual storytelling, web design and
+              development, HTML and CSS, and coding fundamentals.
             </p>
           </article>
           <article class="education-card">
@@ -152,8 +148,8 @@
             media, design, game development, and interactive technology.
           </p>
           <p class="coursework-note">
-            <strong>Current coursework:</strong> Courses marked Ongoing are
-            expected to be completed December 4, 2026.
+            <span class="text-label">Current coursework:</span> Courses marked
+            Ongoing are expected to be completed December 4, 2026.
           </p>
         </div>
         <p class="coursework-scroll-note">
@@ -354,10 +350,56 @@
           </article>
         </div>
       </section>
+
+      <!-- Here’s what the edit looked like, with the audio underneath. -->
+      <section class="education-section" aria-labelledby="prologue-title">
+        <div class="section-heading">
+          <h2 id="prologue-title">Podcast Prologue</h2>
+          <p class="section-introduction">
+            I edited and mixed narration, an interview, music, and sound effects
+            in Adobe Audition for my podcasting class.
+          </p>
+        </div>
+        <div class="education-card prologue-card">
+          <figure class="work-sample">
+            <a
+              class="card-link prologue-preview"
+              href="images/Screenshot%202026-12-01%20084922.png"
+            >
+              <img
+                class="work-media"
+                src="images/Screenshot%202026-12-01%20084922.png"
+                alt="Adobe Audition timeline with separate tracks for narration, the interview, music, and effects"
+                width="3838"
+                height="2158"
+                loading="lazy"
+              />
+            </a>
+            <figcaption>
+              Select the preview to open the full screenshot.
+            </figcaption>
+          </figure>
+          <p>Listen to the podcast prologue (4:48).</p>
+          <audio
+            class="work-audio"
+            controls
+            preload="none"
+            aria-label="Podcast prologue"
+          >
+            <source
+              src="Audio/Bryson-Podcasting-PodcastPilot.mp3"
+              type="audio/mpeg"
+            />
+            <a href="Audio/Bryson-Podcasting-PodcastPilot.mp3"
+              >Open the prologue audio</a
+            >
+          </audio>
+        </div>
+      </section>
     </main>
 
-    <!-- Site Footer -->
-    <footer class="site-footer">
+    <!-- My copyright notice goes at the bottom. -->
+    <footer>
       <p>&copy; 2026 Garin Bryson</p>
     </footer>
   </body>

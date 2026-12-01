@@ -101,18 +101,14 @@ footer {
   color: #ffffff;
   font-weight: bold;
   text-decoration: none;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 .nav-link:hover,
 .nav-link:focus {
   background-color: var(--secondary);
-  color: #ffffff;
 }
-.nav-link.current-page {
+.nav-link[aria-current="page"] {
   background-color: var(--accent);
-  color: #ffffff;
 }
 
 /* Main Content and Hero */
@@ -239,12 +235,15 @@ footer {
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
 
-/* Homepage Preview Cards */
+/* Lay out the linked cards on Home and Projects. */
 
 .card-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
+}
+.project-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .preview-card {
   display: flex;
@@ -335,7 +334,6 @@ footer {
 .contact-button:hover,
 .contact-button:focus {
   background-color: var(--primary);
-  color: #ffffff;
   transform: translateY(-2px);
 }
 
@@ -591,13 +589,177 @@ footer {
   display: none;
 }
 
-/* Responsive Layout */
+/* Space for my About Me text and portrait. */
+
+.about-section {
+  padding-top: 2.5rem;
+}
+
+.about-section .section-heading {
+  max-width: 52rem;
+  margin-bottom: 0;
+}
+
+.about-section .section-introduction:last-child {
+  margin-bottom: 0;
+}
+
+.about-section + .background-preview {
+  padding-top: 2rem;
+}
+
+.text-label {
+  font-weight: bold;
+}
+
+/* Size the photos, video, and audio player. */
+.work-media,
+.work-audio {
+  display: block;
+  width: 100%;
+}
+
+.work-media {
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.work-audio {
+  max-width: 38rem;
+}
+
+.work-sample {
+  margin: 1rem 0;
+}
+
+.work-sample figcaption,
+.remodel-comparison figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+/* Set up my portrait and the remodel photo pairs. */
+.about-layout,
+.remodel-comparison {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.about-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+  align-items: start;
+}
+
+.about-photo {
+  max-width: 18rem;
+  box-shadow: var(--card-shadow);
+}
+
+.remodel-example {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.remodel-comparison {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 50rem;
+}
+
+.remodel-comparison figure {
+  margin: 0;
+}
+
+.remodel-comparison a {
+  display: block;
+}
+
+/* Style the slideshow buttons and photo count. */
+.remodel-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.remodel-controls button {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--secondary);
+  border-radius: 0.35rem;
+  background: var(--surface);
+  color: var(--secondary);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.remodel-controls button:hover {
+  background: var(--secondary);
+  color: var(--surface);
+}
+
+.remodel-controls button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#remodel-position {
+  color: var(--muted);
+}
+
+/* Crop the podcast preview around the tracks. */
+.prologue-card {
+  max-width: 48rem;
+}
+
+.prologue-card .work-sample {
+  margin-top: 0;
+}
+
+.prologue-preview {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1085 / 352;
+  border-radius: 0.5rem;
+}
+
+/* Keep the track names and active timeline visible. */
+.prologue-preview img {
+  position: absolute;
+  width: 129.03%;
+  max-width: none;
+  left: -25.62%;
+  top: -23.3%;
+}
+
+/* Space out the draft and its two email links. */
+.contact-draft {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.contact-draft label {
+  font-weight: bold;
+}
+
+.contact-draft-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0;
+}
+
+/* Stack the cards and photos when the screen gets smaller. */
 
 @media (max-width: 850px) {
   .card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
 @media (max-width: 650px) {
   .brand {
     flex-direction: column;
@@ -613,7 +775,9 @@ footer {
     padding: 2rem 1.25rem;
     border-left-width: 4px;
   }
-  .card-grid {
+  .card-grid,
+  .about-layout,
+  .remodel-comparison {
     grid-template-columns: 1fr;
   }
   .contact-invitation {
@@ -632,54 +796,18 @@ footer {
     text-align: left;
   }
 
-  /* Keyboard Focus */
-
+  /* Make it easier to see what has keyboard focus. */
   .nav-link:focus-visible {
     outline: 3px solid #ffffff;
     outline-offset: -4px;
   }
-
   .education-card :is(a, input, textarea, button):focus-visible,
-  .contact-form input:focus-visible,
   .coursework-table-wrapper:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 3px;
   }
 
-  /* Small-screen Coursework Hint */
-
   .coursework-scroll-note {
-    display: none;
-  }
-
-  @media (max-width: 760px) {
-    .coursework-scroll-note {
-      display: block;
-      color: var(--muted);
-    }
-  }
-}
-
-.about-section {
-  padding-top: 2.5rem;
-  padding-bottom: 0;
-}
-
-.about-section .section-heading {
-  max-width: 52rem;
-  margin-bottom: 0;
-}
-
-.about-section .section-introduction:last-child {
-  margin-bottom: 0;
-}
-
-.about-section + .background-preview {
-  padding-top: 2rem;
-}
-
-@media (min-width: 651px) {
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    color: var(--muted);
   }
 }
