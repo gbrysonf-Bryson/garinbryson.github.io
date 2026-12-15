@@ -24,22 +24,36 @@ const photoPairs = [
   ["Room 2", "2ndroomUnfinished.jpg", "2ndroomFinal.jpg"],
 ];
 
-const photoLinks = document.querySelectorAll(".remodel-comparison a");
+const comparison = document.querySelector(".remodel-comparison");
+const photoLinks = comparison.querySelectorAll("a");
 const photoImages = Array.from(photoLinks, (link) => link.querySelector("img"));
 const controls = document.querySelector(".remodel-controls");
 const toggle = document.getElementById("remodel-toggle");
 const position = document.getElementById("remodel-position");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 let current = 0;
 let timer = null;
+let photoChange = 0;
 
-// Swap the two photos, their full-size links, and the counter together.
-function showPair(index) {
+// Load both photos before changing the pair viewers can see.
+async function showPair(index) {
   current = (index + photoPairs.length) % photoPairs.length;
+  const change = ++photoChange;
   const [room, during, after] = photoPairs[current];
+  const paths = [during, after].map((filename) => `images/${filename}`);
 
-  [during, after].forEach((filename, side) => {
-    const path = `images/${filename}`;
+  await Promise.allSettled(
+    paths.map((path) => {
+      const image = new Image();
+      image.src = path;
+      return image.decode();
+    }),
+  );
+
+  if (change !== photoChange) return;
+
+  paths.forEach((path, side) => {
     const stage = side === 0 ? "during" : "after";
 
     photoLinks[side].href = path;
@@ -48,6 +62,13 @@ function showPair(index) {
   });
 
   position.textContent = `${current + 1} of ${photoPairs.length}`;
+
+  if (!reducedMotion.matches) {
+    comparison.animate([{ opacity: 0.45 }, { opacity: 1 }], {
+      duration: 280,
+      easing: "ease-out",
+    });
+  }
 }
 
 function pause() {
@@ -57,12 +78,12 @@ function pause() {
   position.setAttribute("aria-live", "polite");
 }
 
-// Move to the next pair now, then keep going every eight seconds.
+// Show the next pair now, then move ahead every five seconds.
 function play() {
   toggle.textContent = "Pause slideshow";
   position.setAttribute("aria-live", "off");
   showPair(current + 1);
-  timer = window.setInterval(() => showPair(current + 1), 8000);
+  timer = window.setInterval(() => showPair(current + 1), 5000);
 }
 
 document.getElementById("remodel-prev").addEventListener("click", () => {

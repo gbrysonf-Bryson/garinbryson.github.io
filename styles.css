@@ -494,7 +494,7 @@ footer {
   background-color: var(--success-surface);
   color: var(--success-text);
 }
-.status-ongoing {
+.status-planned {
   background-color: var(--surface-soft);
   color: var(--secondary);
 }
@@ -674,8 +674,8 @@ footer {
   display: block;
 }
 
-/* Style the slideshow buttons and photo count. */
-.remodel-controls:not([hidden]) {
+/* The remodel and magazine use the same button styles. */
+.gallery-controls:not([hidden]) {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -683,7 +683,8 @@ footer {
   margin-bottom: 1rem;
 }
 
-.remodel-controls button {
+.gallery-controls button {
+  min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--secondary);
   border-radius: 0.35rem;
@@ -694,28 +695,93 @@ footer {
   cursor: pointer;
 }
 
-.remodel-controls button:hover {
+.gallery-controls button:hover {
   background: var(--secondary);
   color: var(--surface);
 }
 
-.remodel-controls button:focus-visible {
+.gallery-controls button:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
-#remodel-position {
+.gallery-position {
   color: var(--muted);
 }
 
-/* Crop the podcast preview around the tracks. */
-.prologue-card {
-  max-width: 48rem;
+.project-media > p {
+  flex-grow: 0;
 }
 
-.prologue-card .work-sample {
-  margin-top: 0;
+.project-resume {
+  grid-column: 1 / -1;
 }
+
+/* Put the page and its controls side by side when there is room. */
+.gamefront-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: center;
+  gap: 1rem;
+}
+
+.gamefront-page {
+  width: 100%;
+  max-width: 14rem;
+  margin: 0 auto;
+}
+
+.gamefront-page a {
+  display: block;
+}
+
+.gamefront-page figcaption,
+.gamefront-controls .gallery-position {
+  text-align: center;
+}
+
+.gamefront-controls:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gamefront-controls .gallery-position {
+  grid-column: 1 / -1;
+}
+
+.gamefront-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.gamefront-page img {
+  aspect-ratio: 17 / 22;
+  object-fit: contain;
+}
+
+.gamefront-links .contact-button {
+  max-width: 100%;
+}
+
+@media (max-width: 480px) {
+  .remodel-controls:not([hidden]) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: stretch;
+  }
+
+  .gallery-controls button {
+    padding-inline: 0.375rem;
+    font-size: 0.875rem;
+  }
+
+  .remodel-controls .gallery-position {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Crop the podcast preview around the tracks. */
 
 .prologue-preview {
   position: relative;

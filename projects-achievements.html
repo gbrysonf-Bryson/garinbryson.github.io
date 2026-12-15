@@ -78,6 +78,99 @@
         </div>
 
         <div class="card-grid project-grid">
+          <!-- My podcast mix and the timeline I used to edit it. -->
+          <article class="preview-card project-media" id="podcast-prologue">
+            <h3>Podcast Prologue</h3>
+            <p>
+              I edited and mixed narration, an interview, music, and sound
+              effects in Adobe Audition for my podcasting class.
+            </p>
+            <p>Listen to the prologue (4:48).</p>
+            <audio
+              class="work-audio"
+              controls
+              preload="none"
+              aria-label="Podcast prologue"
+            >
+              <source
+                src="Audio/Bryson-Podcasting-PodcastPilot.mp3"
+                type="audio/mpeg"
+              />
+              <a href="Audio/Bryson-Podcasting-PodcastPilot.mp3"
+                >Open the audio</a
+              >
+            </audio>
+            <figure class="work-sample">
+              <a
+                class="card-link prologue-preview"
+                href="images/Screenshot%202026-12-01%20084922.png"
+              >
+                <img
+                  class="work-media"
+                  src="images/Screenshot%202026-12-01%20084922.png"
+                  alt="Adobe Audition timeline with separate tracks for narration, the interview, music, and effects"
+                  width="3838"
+                  height="2158"
+                  loading="lazy"
+                />
+              </a>
+              <figcaption>
+                Open the preview to see the full timeline.
+              </figcaption>
+            </figure>
+          </article>
+
+          <!-- My six-page GAMEFRONT magazine. -->
+          <article class="preview-card project-media" id="gamefront">
+            <h3>GAMEFRONT Magazine</h3>
+            <p>
+              I designed this issue in InDesign. It looks at the Metro series
+              and how survival games use their environments to tell stories.
+            </p>
+            <div class="gamefront-layout">
+              <figure class="work-sample gamefront-page">
+                <a class="card-link" href="images/gamefront/page-1.webp">
+                  <img
+                    class="work-media"
+                    src="images/gamefront/page-1.webp"
+                    alt="GAMEFRONT cover, The Survival Issue"
+                    width="1224"
+                    height="1584"
+                    loading="lazy"
+                  />
+                </a>
+                <figcaption>Open the page full size.</figcaption>
+              </figure>
+              <div>
+                <div class="gallery-controls gamefront-controls" hidden>
+                  <span
+                    class="gallery-position"
+                    id="gamefront-position"
+                    role="status"
+                  >
+                    Page 1 of 6
+                  </span>
+                  <button type="button" id="gamefront-prev">Previous</button>
+                  <button type="button" id="gamefront-next">Next</button>
+                </div>
+                <div class="gamefront-links">
+                  <a
+                    class="contact-button"
+                    href="images/gamefront/gamefront.pdf"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Read the full magazine (PDF), opens in a new tab"
+                  >
+                    Read the full magazine (PDF)
+                  </a>
+                  <a class="card-link" href="images/gamefront/credits.txt"
+                    >Source credits</a
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+
           <article class="preview-card">
             <h3>Doomfall: Invader Rains</h3>
             <p>
@@ -150,23 +243,6 @@
           </article>
 
           <article class="preview-card">
-            <h3>The Hideout Trifold Menu</h3>
-            <p>
-              I designed a trifold menu for The Hideout Bar + Kitchen in Adobe
-              InDesign. I used mountains and pine trees to give the menu a look
-              that fit the restaurant.
-            </p>
-            <details>
-              <summary class="card-link">See how I designed the menu</summary>
-              <ul>
-                <li>Organized the content across six panels</li>
-                <li>Used tabs to line up the prices</li>
-                <li>Created mountain and pine tree illustrations</li>
-              </ul>
-            </details>
-          </article>
-
-          <article class="preview-card">
             <h3>Interactive Resume</h3>
             <p>
               I built this site with HTML and CSS for CIS 300. It brings my work
@@ -214,5 +290,6 @@
     <footer>
       <p>&copy; 2026 Garin Bryson</p>
     </footer>
+    <script src="gamefront-reader.js"></script>
   </body>
 </html>
